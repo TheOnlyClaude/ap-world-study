@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP World History exam study</title>
+<meta name="description" content="Study site for the AP World History semester exam (Units 1-4): study guide, flashcards, practice quiz, matching, timeline, typing, social pyramids and compare-the-groups practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe6,#121316);--card:light-dark(#fffdf8,#1c1d22);--ink:light-dark(#1d1f24,#ecebe6);--mut:light-dark(#5d6068,#a3a5ad);
+--line:light-dark(#dcd5c6,#33353d);--acc:light-dark(#9c3d1c,#f0936b);--accbg:light-dark(#f6e3d6,#3a2219);
+--ok:light-dark(#1f6b45,#6fd3a0);--okbg:light-dark(#dcefe3,#173527);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#f8dedb,#3d1c1a);
+--soft:light-dark(#ece6d9,#25272d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em;margin:0}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.top{max-width:1040px;margin:0 auto;padding:18px 16px 0}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;text-decoration:none;color:inherit}
+.brand h1{font-size:clamp(24px,4vw,34px)}
+.brand span{color:var(--mut);font-size:15px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav a{flex:none;padding:10px 14px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 80px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin-bottom:18px}
+.lead{color:var(--mut);margin:6px 0 0}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.mode{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;transition:border-color .15s,transform .15s}
+.mode:hover{border-color:var(--acc);transform:translateY(-2px)}
+.mode b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.mode small{color:var(--mut);font-size:14px}
+.mode i{font-style:normal;font-size:24px;display:block;margin-bottom:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--soft);border-radius:10px;padding:10px 14px}
+.stat b{font-size:22px;display:block;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.filters .lbl{font-size:14px;color:var(--mut);margin-right:4px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--accbg);color:var(--ink)}
+.chip.miss[aria-pressed=true]{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:600}
+.btn.pri{background:var(--ink);color:var(--card)}
+.btn.ghost{border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+select.btn{padding-right:10px}
+.muted{color:var(--mut)}
+.small{font-size:14px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+/* guide */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.toc a{font-size:14px;padding:6px 12px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none}
+.guide h2{font-size:26px;margin:0 0 4px}
+.guide h3{font-size:19px;margin:22px 0 8px}
+.search{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card);margin-top:14px}
+dl.terms{display:grid;grid-template-columns:minmax(140px,220px) 1fr;margin:0;border-top:1px solid var(--line)}
+dl.terms dt,dl.terms dd{margin:0;padding:8px 10px;border-bottom:1px solid var(--line)}
+dl.terms dt{font-weight:700}
+.hide-ans dl.terms dt,.hide-ans .cols li,.hide-ans .pyr li,.hide-ans ul.lst li,.hide-ans .dt{filter:blur(6px);cursor:pointer;transition:filter .15s}
+.hide-ans .shown{filter:none!important}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.cmp>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.cmp h4{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.cmp ul{margin:0;padding-left:1.1em;font-size:15px}
+.cmp .both{border-style:dashed}
+.pyr{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pyr li{background:var(--accbg);border-radius:6px;padding:6px 10px;text-align:center;font-size:15px}
+.pyrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.pyrs h4{text-align:center;margin:0 0 8px}
+ul.lst{margin:0;padding-left:1.2em}
+/* flashcards */
+.fc-wrap{perspective:1400px;margin:8px auto 14px;max-width:680px}
+.fc{position:relative;width:100%;min-height:300px;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .45s;display:block}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.06);overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--bg)}
+.face .tagl{position:absolute;top:12px;left:14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.face .big{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.4vw,32px);font-weight:600;line-height:1.25}
+.face .mid{font-size:clamp(17px,2.2vw,20px);line-height:1.45}
+.face ul,.face ol{text-align:left;margin:0;padding-left:1.2em;font-size:16px}
+.face .hint{position:absolute;bottom:10px;font-size:12px;color:var(--mut)}
+.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.center{justify-content:center}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;gap:10px;flex-wrap:wrap}
+.qtag{background:var(--accbg);color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:600}
+.qtext{font-size:clamp(19px,2.6vw,24px);line-height:1.4;margin:14px 0 18px;font-weight:600}
+.qtext small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;display:flex;gap:12px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt kbd{font:700 12px "Public Sans",sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:var(--mut);flex:none}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.fb b.g{color:var(--ok)}.fb b.r{color:var(--bad)}
+.score{font-family:Fraunces,Georgia,serif;font-size:clamp(54px,9vw,84px);line-height:1;margin:8px 0}
+.review{list-style:none;padding:0;margin:14px 0 0}
+.review li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.review .no{color:var(--bad);text-decoration:line-through}
+.review .yes{color:var(--ok);font-weight:700}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mt{min-height:54px;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:15px}
+.mt.sel{border-color:var(--acc);background:var(--accbg)}
+.mt.done{opacity:.35;border-style:dashed;cursor:default}
+.mt.shake{animation:sh .35s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* timeline / order */
+.olist{display:grid;gap:8px;margin:10px 0}
+.oi{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:16px;width:100%}
+.oi .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.oi.picked .n{background:var(--acc);color:var(--card)}
+.oi.picked{border-color:var(--acc)}
+.oi.right{background:var(--okbg);border-color:var(--ok)}
+.oi.wrong{background:var(--badbg);border-color:var(--bad)}
+.oi .d{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+/* write */
+.wbox{display:flex;gap:8px;flex-wrap:wrap}
+.wbox input{flex:1 1 240px;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;font-size:18px;background:var(--card)}
+.wbox input.ok{border-color:var(--ok);background:var(--okbg)}
+.wbox input.no{border-color:var(--bad);background:var(--badbg)}
+[hidden]{display:none!important}
+@media(max-width:600px){dl.terms{grid-template-columns:1fr}dl.terms dt{border-bottom:0;padding-bottom:0}.mgrid{grid-template-columns:1fr 1.3fr}.mt{font-size:14px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <a class="brand" href="#home"><h1>AP World History</h1><span>Semester exam study · Units 1-4</span></a>
+  <nav id="nav">
+   <a href="#home">Home</a>
+   <a href="#guide">Study guide</a>
+   <a href="#cards">Flashcards</a>
+   <a href="#quiz">Practice quiz</a>
+   <a href="#match">Matching</a>
+   <a href="#timeline">Timeline</a>
+   <a href="#write">Type it</a>
+   <a href="#sort">Which group?</a>
+   <a href="#pyramid">Pyramids</a>
+  </nav>
+ </div>
+</header>
+<main id="app"></main>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const catName = id => (CATS.find(c => c.id === id) || {}).name || id;
+
+// ---------- storage ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("apw-" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("apw-" + k, JSON.stringify(v)); } catch {} }
+};
+let missed = store.get("missed", {});   // id -> times missed
+let known = store.get("known", {});     // flashcard id -> true
+let best = store.get("best", {});       // mode -> best score text
+let filt = store.get("filter", { cats: CATS.map(c => c.id), missedOnly: false });
+function markResult(id, ok) {
+  if (ok) delete missed[id]; else missed[id] = (missed[id] || 0) + 1;
+  store.set("missed", missed);
+}
+
+// ---------- build item pool ----------
+const ITEMS = [];   // question items
+const CARDS = [];   // flashcards
+DATES.forEach(([ev, d, y]) => {
+  const it = { id: "date:" + ev, cat: "dates", kind: "date", q: ev, a: d, y };
+  ITEMS.push(it);
+  CARDS.push({ id: it.id, cat: "dates", tag: "Key date", front: ev, back: d });
+});
+TURNING.forEach(([t, d]) => CARDS.push({ id: "turn:" + t, cat: "dates", tag: "Turning point", front: "Why is " + t + " a turning point?", back: d }));
+Object.entries(TERMS).forEach(([cat, arr]) => arr.forEach(([term, def, alts]) => {
+  const it = { id: cat + ":" + term, cat, kind: "term", q: def, a: term, alts: alts || [] };
+  ITEMS.push(it);
+  CARDS.push({ id: it.id, cat, tag: catName(cat), front: term, back: def, rev: true });
+}));
+CHARTS.forEach(ch => {
+  const names = Object.keys(ch.cols);
+  Object.entries(ch.cols).forEach(([col, facts]) => {
+    facts.forEach(f => ITEMS.push({ id: "fact:" + ch.id + ":" + f, cat: ch.cat, kind: "fact", chart: ch, col, q: f, a: col }));
+    const front = ch.venn === col ? ch.title + ": what do " + names.filter(n => n !== col).join(" & ") + " share?" : col;
+    CARDS.push({ id: "chart:" + ch.id + ":" + col, cat: ch.cat, tag: ch.title, front, back: facts, list: true });
+  });
+});
+LISTS.forEach(l => CARDS.push({ id: "list:" + l.title, cat: l.cat, tag: "Short answer", front: l.title, back: l.items, list: true, ordered: l.ordered }));
+PYRAMIDS.forEach(p => CARDS.push({ id: "pyr:" + p.name, cat: "social", tag: "Social hierarchy", front: p.name + ": top to bottom", back: p.levels, list: true, ordered: true }));
+
+const inFilter = x => filt.cats.includes(x.cat) && (!filt.missedOnly || missed[x.id]);
+const filteredItems = pred => ITEMS.filter(i => inFilter(i) && (!pred || pred(i)));
+
+function filterBar(onChange) {
+  const el = document.createElement("div");
+  el.className = "filters";
+  const draw = () => {
+    const nMiss = Object.keys(missed).length;
+    el.innerHTML = '<span class="lbl">Topics:</span>' +
+      '<button class="chip" data-all aria-pressed="' + (filt.cats.length === CATS.length) + '">All</button>' +
+      CATS.map(c => '<button class="chip" data-c="' + c.id + '" aria-pressed="' + filt.cats.includes(c.id) + '">' + c.name + '</button>').join("") +
+      '<button class="chip miss" data-miss aria-pressed="' + filt.missedOnly + '" title="Only things you got wrong before">Missed only (' + nMiss + ')</button>';
+  };
+  draw();
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-all")) filt.cats = filt.cats.length === CATS.length ? [] : CATS.map(c => c.id);
+    else if (b.hasAttribute("data-miss")) filt.missedOnly = !filt.missedOnly;
+    else { const c = b.dataset.c; filt.cats = filt.cats.includes(c) ? filt.cats.filter(x => x !== c) : [...filt.cats, c]; }
+    store.set("filter", filt); draw(); onChange();
+  });
+  return el;
+}
+const emptyMsg = () => '<div class="empty">Nothing matches these topics' + (filt.missedOnly ? " (you have no missed questions here — nice!)" : "") + '. Pick more topics above.</div>';
+
+// ---------- router ----------
+const views = {};
+let cleanup = null;
+function route() {
+  const name = (location.hash || "#home").slice(1);
+  const v = views[name] ? name : "home";
+  document.querySelectorAll("#nav a").forEach(a => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (cleanup) { cleanup(); cleanup = null; }
+  const app = $("#app"); app.innerHTML = "";
+  views[v](app);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+function onKey(fn) { document.addEventListener("keydown", fn); cleanup = () => document.removeEventListener("keydown", fn); }
+
+// ---------- HOME ----------
+views.home = app => {
+  const nKnown = CARDS.filter(c => known[c.id]).length;
+  const nMiss = Object.keys(missed).length;
+  app.innerHTML = `<section class="panel">
+    <h2 style="font-size:28px">Pick a way to study</h2>
+    <p class="lead">Everything here comes from your filled-in semester exam study guide: key dates, people, the SPICE sections (social, political, interaction, cultural, economic), the compare charts and the Venn diagrams. Your progress saves in this browser.</p>
+    <div class="stats">
+      <div class="stat"><b>${nKnown}/${CARDS.length}</b><span>flashcards marked "got it"</span></div>
+      <div class="stat"><b>${nMiss}</b><span>questions to review</span></div>
+      ${best.quiz ? `<div class="stat"><b>${esc(best.quiz)}</b><span>best quiz score</span></div>` : ""}
+      ${best.timeline ? `<div class="stat"><b>${esc(best.timeline)}</b><span>timeline streak</span></div>` : ""}
+    </div>
+    <div class="modes">
+      <a class="mode" href="#guide"><i>📖</i><b>Study guide</b><small>Read every answer by section. Hide answers to quiz yourself, or search.</small></a>
+      <a class="mode" href="#cards"><i>🃏</i><b>Flashcards</b><small>Flip through ${CARDS.length} cards. Mark what you know and keep going on the rest.</small></a>
+      <a class="mode" href="#quiz"><i>✅</i><b>Practice quiz</b><small>Multiple choice mixing terms, dates and chart facts, like the exam's MCQ.</small></a>
+      <a class="mode" href="#match"><i>🔗</i><b>Matching</b><small>Pair terms with their definitions against the clock.</small></a>
+      <a class="mode" href="#timeline"><i>📅</i><b>Timeline</b><small>Put events in the order they happened.</small></a>
+      <a class="mode" href="#write"><i>⌨️</i><b>Type it</b><small>Read the description, type the term. Small typos are OK.</small></a>
+      <a class="mode" href="#sort"><i>🗂️</i><b>Which group?</b><small>Sort facts: Tang or Song? Sunni or Shia? Hinduism, Buddhism or both?</small></a>
+      <a class="mode" href="#pyramid"><i>🔺</i><b>Pyramids</b><small>Rebuild each social hierarchy from top to bottom.</small></a>
+    </div>
+    ${nMiss ? `<p class="small muted" style="margin-top:16px">Tip: turn on <b>Missed only</b> in any practice mode to drill just the ${nMiss} things you've gotten wrong. <button class="btn ghost" id="reset" style="min-height:36px;padding:4px 10px;font-size:13px">Reset all progress</button></p>` : ""}
+  </section>`;
+  const r = $("#reset", app);
+  if (r) r.onclick = () => { if (confirm("Clear your flashcard progress, missed questions and best scores?")) { missed = {}; known = {}; best = {}; store.set("missed", missed); store.set("known", known); store.set("best", best); route(); } };
+};
+
+// ---------- STUDY GUIDE ----------
+views.guide = app => {
+  const sec = (id, title, body) => `<section class="panel guide" id="g-${id}" data-sec><h2>${title}</h2>${body}</section>`;
+  const terms = arr => `<dl class="terms">${arr.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>`;
+  const chart = ch => `<h3>${esc(ch.title)}</h3><div class="cmp">${Object.entries(ch.cols).map(([c, f]) => `<div class="${ch.venn === c ? "both" : ""}"><h4>${esc(c)}</h4><ul>${f.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  const list = l => `<h3>${esc(l.title)}</h3><${l.ordered ? "ol" : "ul"} class="lst">${l.items.map(x => `<li>${esc(x)}</li>`).join("")}</${l.ordered ? "ol" : "ul"}>`;
+  const charts = cat => CHARTS.filter(c => c.cat === cat).map(chart).join("");
+  const lists = cat => LISTS.filter(l => l.cat === cat).map(list).join("");
+  app.innerHTML = `<section class="panel">
+      <h2 style="font-size:28px">Study guide</h2>
+      <p class="lead">The whole packet, answers included. Turn on <b>Hide answers</b> to test yourself: tap a blurred answer to reveal it.</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="hide" aria-pressed="false">Hide answers</button></div>
+      <input class="search" id="q" type="search" placeholder="Search the guide (e.g. Mongols, silver, Calvin)…" aria-label="Search the study guide">
+      <div class="toc">${["dates:Key dates", "people:Key people", "social:Social", "political:Political", "interaction:Interaction", "cultural:Cultural", "economic:Economic"].map(s => { const [a, b] = s.split(":"); return `<a href="#guide" data-jump="g-${a}">${b}</a>`; }).join("")}</div>
+    </section>
+    <div id="secs">
+    ${sec("dates", "Key dates & turning points",
+      `<h3>Why each unit boundary was a turning point</h3>${terms(TURNING)}<h3>Key dates / time periods (in order)</h3><dl class="terms">${DATES.map(([e, d]) => `<dt class="dt">${esc(d)}</dt><dd>${esc(e)}</dd>`).join("")}</dl>`)}
+    ${sec("people", "Key people & groups", terms(TERMS.people))}
+    ${sec("social", "Social", `<h3>Social hierarchies</h3><div class="pyrs">${PYRAMIDS.map(p => `<div><h4>${esc(p.name)}</h4><ol class="pyr">${p.levels.map((l, i) => `<li style="width:${40 + i * 60 / Math.max(1, p.levels.length - 1)}%">${esc(l)}</li>`).join("")}</ol></div>`).join("")}</div>${charts("social")}`)}
+    ${sec("political", "Political", `<h3>Terms</h3>${terms(TERMS.political)}${charts("political")}`)}
+    ${sec("interaction", "Interaction", `<h3>Terms</h3>${terms(TERMS.interaction)}${lists("interaction")}${charts("interaction")}`)}
+    ${sec("cultural", "Cultural", `<h3>Terms</h3>${terms(TERMS.cultural)}${lists("cultural")}${charts("cultural")}`)}
+    ${sec("economic", "Economic", `<h3>Terms</h3>${terms(TERMS.economic)}${lists("economic")}`)}
+    </div>`;
+  const secs = $("#secs", app);
+  $("#hide", app).onclick = e => { const on = secs.classList.toggle("hide-ans"); e.target.setAttribute("aria-pressed", on); e.target.textContent = on ? "Show answers" : "Hide answers"; secs.querySelectorAll(".shown").forEach(x => x.classList.remove("shown")); };
+  secs.addEventListener("click", e => { if (!secs.classList.contains("hide-ans")) return; const t = e.target.closest("dt,li"); if (t) t.classList.toggle("shown"); });
+  app.querySelectorAll("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: "smooth" }); });
+  $("#q", app).addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    secs.querySelectorAll("dt").forEach(dt => { const dd = dt.nextElementSibling; const hit = !q || (dt.textContent + " " + dd.textContent).toLowerCase().includes(q); dt.hidden = dd.hidden = !hit; });
+    secs.querySelectorAll(".cmp>div, .pyrs>div").forEach(b => b.hidden = q && !b.textContent.toLowerCase().includes(q));
+    secs.querySelectorAll("ul.lst, ol.lst").forEach(l => { const hit = !q || (l.previousElementSibling.textContent + l.textContent).toLowerCase().includes(q); l.hidden = !hit; l.previousElementSibling.hidden = !hit; });
+    secs.querySelectorAll("h3").forEach(h => { const n = h.nextElementSibling; if (n && n.classList.contains("cmp")) { const any = [...n.children].some(c => !c.hidden); n.hidden = h.hidden = !any; } if (n && n.classList.contains("terms")) { const any = [...n.querySelectorAll("dt")].some(c => !c.hidden); n.hidden = h.hidden = !any; } if (n && n.classList.contains("pyrs")) { const any = [...n.children].some(c => !c.hidden); n.hidden = h.hidden = !any; } });
+    secs.querySelectorAll("[data-sec]").forEach(s => { s.hidden = q && ![...s.querySelectorAll("dt,.cmp>div,.pyrs>div,.lst")].some(x => !x.hidden); });
+  });
+};
+
+// ---------- FLASHCARDS ----------
+views.cards = app => {
+  let deck = [], i = 0, flipped = false, reverse = false, skipKnown = false;
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Flashcards</h2><p class="lead">Click the card (or press Space) to flip. Use ← → to move, and mark cards you know.</p></section><section class="panel" id="fcp"></section>`;
+  const p = $("#fcp", app);
+  p.before(filterBar(build));
+  function build() {
+    deck = shuffle(CARDS.filter(c => inFilter(c) && !(skipKnown && known[c.id])));
+    i = 0; flipped = false; draw();
+  }
+  function faceHTML(c, side) {
+    const v = side === "front" ? c.front : c.back;
+    if (Array.isArray(v)) return `<${c.ordered ? "ol" : "ul"}>${v.map(x => `<li>${esc(x)}</li>`).join("")}</${c.ordered ? "ol" : "ul"}>`;
+    return `<div class="${side === "front" && !c.list ? "big" : (String(v).length < 40 ? "big" : "mid")}">${esc(v)}</div>`;
+  }
+  function draw() {
+    const nk = CARDS.filter(c => inFilter(c) && known[c.id]).length, tot = CARDS.filter(inFilter).length;
+    if (!deck.length) { p.innerHTML = (tot && skipKnown ? `<div class="empty">You marked every card here as known. 🎉<br><br><button class="btn" id="sk">Show all cards again</button></div>` : emptyMsg()); const s = $("#sk", p); if (s) s.onclick = () => { skipKnown = false; build(); }; return; }
+    const c = deck[i];
+    const rev = reverse && c.rev;
+    const front = rev ? { ...c, front: c.back, back: c.front, list: false } : c;
+    p.innerHTML = `<div class="qtop"><span>Card ${i + 1} of ${deck.length}</span><span>${nk}/${tot} known in these topics</span></div>
+      <div class="prog"><i style="width:${(i + 1) / deck.length * 100}%"></i></div>
+      <div class="fc-wrap"><button class="fc${flipped ? " flip" : ""}" id="card" aria-label="Flashcard. Press to flip.">
+        <div class="face front"><span class="tagl">${esc(c.tag)}</span>${faceHTML(front, "front")}<span class="hint">tap to flip</span></div>
+        <div class="face back"><span class="tagl">${known[c.id] ? "✓ known" : "answer"}</span>${faceHTML(front, "back")}</div>
+      </button></div>
+      <div class="row center">
+        <button class="btn ghost" id="prev" ${i === 0 ? "disabled" : ""}>← Back</button>
+        <button class="btn" id="no">Still learning</button>
+        <button class="btn pri" id="yes">Got it ✓</button>
+        <button class="btn ghost" id="next">Skip →</button>
+      </div>
+      <div class="row center" style="margin-top:14px">
+        <label class="small row"><input type="checkbox" id="rv" ${reverse ? "checked" : ""}> Show definition first</label>
+        <label class="small row"><input type="checkbox" id="sk2" ${skipKnown ? "checked" : ""}> Hide cards I know</label>
+        <button class="btn ghost" id="shuf" style="min-height:36px;padding:4px 12px">Shuffle</button>
+      </div>`;
+    // size card to content
+    const card = $("#card", p), faces = p.querySelectorAll(".face");
+    const h = Math.max(300, ...[...faces].map(f => { f.style.position = "relative"; const hh = f.scrollHeight; f.style.position = ""; return hh; }));
+    card.style.minHeight = h + "px";
+    card.onclick = () => { flipped = !flipped; card.classList.toggle("flip", flipped); };
+    $("#prev", p).onclick = () => go(-1);
+    $("#next", p).onclick = () => go(1);
+    $("#yes", p).onclick = () => { known[c.id] = true; store.set("known", known); go(1); };
+    $("#no", p).onclick = () => { delete known[c.id]; store.set("known", known); deck.push(c); go(1); };
+    $("#rv", p).onchange = e => { reverse = e.target.checked; flipped = false; draw(); };
+    $("#sk2", p).onchange = e => { skipKnown = e.target.checked; build(); };
+    $("#shuf", p).onclick = build;
+  }
+  function go(d) {
+    if (i + d >= deck.length) { p.innerHTML = `<div class="empty"><div class="score">Done!</div>You went through the whole deck.<br><br><button class="btn pri" id="again">Go again</button></div>`; $("#again", p).onclick = build; return; }
+    i = Math.max(0, i + d); flipped = false; draw();
+  }
+  onKey(e => {
+    if (e.target.matches("input")) return;
+    if (e.key === " ") { e.preventDefault(); const c = $("#card"); if (c) c.click(); }
+    else if (e.key === "ArrowRight") { const b = $("#next"); if (b) b.click(); }
+    else if (e.key === "ArrowLeft") { const b = $("#prev"); if (b && !b.disabled) b.click(); }
+  });
+  build();
+};
+
+// ---------- question generator (shared by quiz) ----------
+function makeQuestion(it) {
+  if (it.kind === "term") {
+    const pool = ITEMS.filter(x => x.kind === "term" && x.a !== it.a);
+    const same = pool.filter(x => x.cat === it.cat);
+    const dis = pick(same.length >= 3 ? same : pool, 3).map(x => x.a);
+    if (Math.random() < .3) { // reverse: term -> definition
+      const dd = pick(same.length >= 3 ? same : pool, 3).map(x => x.q);
+      return { it, tag: catName(it.cat), pre: "Which description fits this term?", text: it.a, ans: it.q, opts: shuffle([it.q, ...dd]), explain: `<b>${esc(it.a)}</b>: ${esc(it.q)}` };
+    }
+    return { it, tag: catName(it.cat), pre: "Which term matches this description?", text: it.q, ans: it.a, opts: shuffle([it.a, ...dis]), explain: `<b>${esc(it.a)}</b>: ${esc(it.q)}` };
+  }
+  if (it.kind === "date") {
+    const others = ITEMS.filter(x => x.kind === "date" && x.a !== it.a && Math.abs(x.y - it.y) > 20);
+    if (Math.random() < .5) {
+      return { it, tag: "Key Dates", pre: "When was this?", text: it.q, ans: it.a, opts: shuffle([it.a, ...pick(others, 3).map(x => x.a)]), explain: `<b>${esc(it.q)}</b>: ${esc(it.a)}` };
+    }
+    // which came first
+    const opts = [it, ...pick(others, 3)];
+    const first = opts.reduce((a, b) => (b.y < a.y ? b : a));
+    return { it: first, tag: "Key Dates", pre: "Chronology", text: "Which of these happened FIRST?", ans: first.q, opts: shuffle(opts.map(o => o.q)), explain: opts.slice().sort((a, b) => a.y - b.y).map(o => `${esc(o.q)} <span class="muted">(${esc(o.a)})</span>`).join("<br>") };
+  }
+  // fact from a chart
+  const cols = Object.keys(it.chart.cols);
+  let opts = cols;
+  if (cols.length > 4) opts = shuffle([it.col, ...pick(cols.filter(c => c !== it.col), 3)]);
+  return { it, tag: it.chart.title, pre: it.chart.title + " — which one does this describe?", text: it.q, ans: it.col, opts: opts, explain: `<b>${esc(it.col)}</b>: ${esc(it.chart.cols[it.col].join("; "))}`, keepOrder: true };
+}
+
+function runMCQ(p, items, opts) {
+  let qs = items.map(makeQuestion), n = 0, right = 0, log = [], answered = false;
+  function draw() {
+    if (n >= qs.length) return finish();
+    const q = qs[n]; answered = false;
+    p.innerHTML = `<div class="qtop"><span>Question ${n + 1} of ${qs.length}</span><span class="qtag">${esc(q.tag)}</span><span>Score: ${right}</span></div>
+      <div class="prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="qtext"><small>${esc(q.pre)}</small>${esc(q.text)}</div>
+      <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><kbd>${k + 1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>
+      <div id="fb"></div>`;
+    p.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(+b.dataset.k));
+  }
+  function choose(k) {
+    if (answered) return; answered = true;
+    const q = qs[n], val = q.opts[k], ok = val === q.ans;
+    if (ok) right++;
+    markResult(q.it.id, ok);
+    log.push({ q, val, ok });
+    p.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (q.opts[j] === q.ans) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+    $("#fb", p).innerHTML = `<div class="fb"><b class="${ok ? "g" : "r"}">${ok ? "Correct!" : "Not quite."}</b> ${q.explain}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="nx">${n + 1 < qs.length ? "Next question →" : "See results"}</button><span class="small muted">or press Enter</span></div>`;
+    $("#nx", p).onclick = () => { n++; draw(); };
+    $("#nx", p).focus();
+  }
+  function finish() {
+    const pct = Math.round(right / qs.length * 100);
+    if (opts.bestKey) { const prev = best[opts.bestKey]; if (!prev || pct > parseInt(prev)) { best[opts.bestKey] = pct + "%"; store.set("best", best); } }
+    const wrong = log.filter(l => !l.ok);
+    p.innerHTML = `<div class="score">${right}/${qs.length}</div><p>${pct}% — ${pct >= 90 ? "Excellent, you're ready." : pct >= 70 ? "Solid. Review the misses below." : "Keep going — the misses below are saved for review."}</p>
+      <div class="row"><button class="btn pri" id="again">New quiz</button>${wrong.length ? `<button class="btn" id="redo">Retry the ${wrong.length} I missed</button>` : ""}</div>
+      ${wrong.length ? `<h3 style="margin-top:22px">What you missed</h3><ul class="review">${wrong.map(l => `<li><div class="muted small">${esc(l.q.pre)}</div><div><b>${esc(l.q.text)}</b></div><div class="no">${esc(l.val)}</div><div class="yes">${esc(l.q.ans)}</div></li>`).join("")}</ul>` : ""}`;
+    $("#again", p).onclick = opts.restart;
+    const r = $("#redo", p); if (r) r.onclick = () => runMCQ(p, wrong.map(l => l.q.it), opts);
+  }
+  draw();
+  return { key: e => {
+    if (n >= qs.length) return;
+    if (!answered && /^[1-9]$/.test(e.key) && +e.key <= qs[n].opts.length) choose(+e.key - 1);
+    else if (answered && e.key === "Enter") { e.preventDefault(); n++; draw(); }
+  }};
+}
+
+// ---------- QUIZ ----------
+views.quiz = app => {
+  let len = store.get("qlen", 15), ctl = null;
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Practice quiz</h2><p class="lead">Multiple choice built from your study guide: terms, people, dates, chronology and the compare charts. Press 1-4 to answer and Enter to continue.</p>
+    <div class="row" style="margin-top:12px"><label for="len" class="small">Questions:</label><select class="btn ghost" id="len">${[10, 15, 25, 40].map(v => `<option ${v === len ? "selected" : ""}>${v}</option>`).join("")}</select><button class="btn pri" id="go">Start new quiz</button></div></section>
+    <section class="panel" id="qp"></section>`;
+  const p = $("#qp", app);
+  $("#qp", app).before(filterBar(start));
+  $("#len", app).onchange = e => { len = +e.target.value; store.set("qlen", len); start(); };
+  $("#go", app).onclick = start;
+  function start() {
+    const pool = filteredItems();
+    if (!pool.length) { p.innerHTML = emptyMsg(); ctl = null; return; }
+    // balance: shuffle and take
+    ctl = runMCQ(p, pick(pool, Math.min(len, pool.length)), { bestKey: "quiz", restart: start });
+  }
+  onKey(e => { if (ctl && !e.target.matches("select,input")) ctl.key(e); });
+  start();
+};
+
+// ---------- MATCHING ----------
+views.match = app => {
+  let timer = null;
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Matching</h2><p class="lead">Tap a term on the left, then its match on the right. Clear the board as fast as you can.</p></section><section class="panel" id="mp"></section>`;
+  const p = $("#mp", app);
+  p.before(filterBar(start));
+  function start() {
+    clearInterval(timer);
+    const pool = filteredItems(i => i.kind !== "fact");
+    const seen = new Set();
+    const set = shuffle(pool).filter(x => { const k = x.a.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
+    if (set.length < 2) { p.innerHTML = emptyMsg(); return; }
+    const L = shuffle(set), R = shuffle(set);
+    let sel = null, done = 0, miss = 0; const t0 = Date.now();
+    p.innerHTML = `<div class="qtop"><span id="mstat">0/${set.length} matched</span><span id="clock">0s</span></div>
+      <div class="mgrid" style="margin-top:12px"><div class="mcol">${L.map(x => `<button class="mt" data-id="${esc(x.id)}" data-s="L">${esc(x.kind === "date" ? x.q : x.a)}</button>`).join("")}</div>
+      <div class="mcol">${R.map(x => `<button class="mt" data-id="${esc(x.id)}" data-s="R">${esc(x.kind === "date" ? x.a : x.q)}</button>`).join("")}</div></div>
+      <div id="mres"></div>`;
+    timer = setInterval(() => { const c = $("#clock"); if (c) c.textContent = Math.round((Date.now() - t0) / 1000) + "s"; }, 500);
+    p.querySelectorAll(".mt").forEach(b => b.onclick = () => {
+      if (b.classList.contains("done")) return;
+      if (!sel || sel.dataset.s === b.dataset.s) { if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); return; }
+      if (sel.dataset.id === b.dataset.id) {
+        sel.classList.remove("sel"); sel.classList.add("done"); b.classList.add("done"); sel.disabled = b.disabled = true; done++;
+        markResult(b.dataset.id, true);
+        $("#mstat").textContent = done + "/" + set.length + " matched";
+        if (done === set.length) {
+          clearInterval(timer);
+          const s = Math.round((Date.now() - t0) / 1000);
+          $("#mres", p).innerHTML = `<div class="fb" style="margin-top:16px"><b class="g">Board cleared in ${s}s</b> with ${miss} wrong ${miss === 1 ? "try" : "tries"}. <button class="btn pri" id="mn" style="margin-left:8px">Next board</button></div>`;
+          $("#mn", p).onclick = start; $("#mn", p).focus();
+        }
+      } else {
+        miss++;
+        const a = sel; [a, b].forEach(x => { x.classList.remove("shake"); void x.offsetWidth; x.classList.add("shake"); });
+        markResult((a.dataset.s === "L" ? a : b).dataset.id, false);
+        a.classList.remove("sel");
+      }
+      sel = null;
+    });
+  }
+  cleanup = () => clearInterval(timer);
+  start();
+};
+
+// ---------- TIMELINE ----------
+views.timeline = app => {
+  let streak = 0, size = 5;
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Timeline</h2><p class="lead">Tap the events in the order they happened, oldest first. Tap a picked event again to undo.</p>
+    <div class="row" style="margin-top:12px"><label class="small" for="tsz">Events per round:</label><select class="btn ghost" id="tsz">${[4, 5, 6, 8].map(v => `<option ${v === size ? "selected" : ""}>${v}</option>`).join("")}</select></div></section>
+    <section class="panel" id="tp"></section>`;
+  const p = $("#tp", app);
+  $("#tsz", app).onchange = e => { size = +e.target.value; start(); };
+  function start() {
+    // pick events at least 40 years apart so the order is clear
+    const pool = shuffle(ITEMS.filter(i => i.kind === "date" && (!filt.missedOnly || missed[i.id])));
+    const set = [];
+    for (const it of pool) { if (set.every(s => Math.abs(s.y - it.y) >= 40)) set.push(it); if (set.length === size) break; }
+    if (set.length < 3) { p.innerHTML = `<div class="empty">Not enough missed dates to build a round. Turn off "Missed only" on another page, or keep practicing!</div>`; return; }
+    let order = [];
+    const draw = (checked) => {
+      p.innerHTML = `<div class="qtop"><span>Picked ${order.length} of ${set.length}</span><span>Streak: ${streak}</span></div>
+        <div class="olist">${set.map((it, k) => { const pos = order.indexOf(k); const cls = checked ? (checked[k] ? "right" : "wrong") : pos >= 0 ? "picked" : ""; return `<button class="oi ${cls}" data-k="${k}" ${checked ? "disabled" : ""}><span class="n">${pos >= 0 ? pos + 1 : ""}</span><span>${esc(it.q)}</span>${checked ? `<span class="d">${esc(it.a)}</span>` : ""}</button>`; }).join("")}</div>
+        <div class="row">${checked ? `<button class="btn pri" id="tn">Next round →</button>` : `<button class="btn pri" id="tc" ${order.length < set.length ? "disabled" : ""}>Check order</button><button class="btn ghost" id="tr">Clear</button>`}</div><div id="tfb"></div>`;
+      if (checked) {
+        const sorted = set.slice().sort((a, b) => a.y - b.y);
+        const all = checked.every(Boolean);
+        $("#tfb", p).innerHTML = `<div class="fb"><b class="${all ? "g" : "r"}">${all ? "Perfect order!" : "Not quite."}</b> Correct order: ${sorted.map(s => `${esc(s.q)} <span class="muted">(${esc(s.a)})</span>`).join(" → ")}</div>`;
+        $("#tn", p).onclick = start; $("#tn", p).focus();
+        return;
+      }
+      p.querySelectorAll(".oi").forEach(b => b.onclick = () => { const k = +b.dataset.k; const pos = order.indexOf(k); if (pos >= 0) order = order.slice(0, pos); else order.push(k); draw(); });
+      $("#tr", p).onclick = () => { order = []; draw(); };
+      const c = $("#tc", p);
+      c.onclick = () => {
+        const sortedIdx = set.map((s, k) => k).sort((a, b) => set[a].y - set[b].y);
+        const res = set.map((s, k) => order.indexOf(k) === sortedIdx.indexOf(k));
+        res.forEach((ok, k) => markResult(set[k].id, ok));
+        if (res.every(Boolean)) { streak++; if (!best.timeline || streak > parseInt(best.timeline)) { best.timeline = streak + " in a row"; store.set("best", best); } } else streak = 0;
+        draw(res);
+      };
+      if (order.length === set.length) c.focus();
+    };
+    draw();
+  }
+  start();
+};
+
+// ---------- TYPE IT ----------
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\(.*?\)/g, " ").replace(/\b(the|a|an)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let prev = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
+function accepts(it, typed) {
+  const t = norm(typed); if (!t) return false;
+  const base = [it.a, ...it.alts, ...it.a.split("/"), ...(it.a.match(/\((.*?)\)/) || []).slice(1)];
+  return base.map(norm).filter(Boolean).some(c => c === t || lev(c, t) <= Math.max(1, Math.floor(c.length / 6)));
+}
+views.write = app => {
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Type it</h2><p class="lead">Read the description and type the term or person. Spelling doesn't have to be perfect.</p></section><section class="panel" id="wp"></section>`;
+  const p = $("#wp", app);
+  p.before(filterBar(start));
+  let queue = [], n = 0, right = 0, total = 0;
+  function start() { queue = shuffle(filteredItems(i => i.kind === "term")); n = 0; right = 0; total = 0; draw(); }
+  function draw() {
+    if (!queue.length) { p.innerHTML = emptyMsg() + `<p class="small muted center" style="text-align:center">Type it uses terms and people (Key Dates aren't typed).</p>`; return; }
+    if (n >= queue.length) { p.innerHTML = `<div class="score">${right}/${total}</div><p>You went through every term in these topics.</p><button class="btn pri" id="wa">Start over</button>`; $("#wa", p).onclick = start; return; }
+    const it = queue[n]; let tries = 0, done = false;
+    p.innerHTML = `<div class="qtop"><span>${n + 1} of ${queue.length}</span><span class="qtag">${esc(catName(it.cat))}</span><span>${right}/${total} correct</span></div>
+      <div class="qtext">${esc(it.q)}</div>
+      <form class="wbox" id="wf" autocomplete="off"><input id="wi" aria-label="Your answer" placeholder="Type your answer…" autocapitalize="off" spellcheck="false"><button class="btn pri" id="wb">Check</button><button type="button" class="btn ghost" id="wh">Hint</button><button type="button" class="btn ghost" id="ws">Show answer</button></form>
+      <div id="wfb"></div>`;
+    const inp = $("#wi", p); inp.focus();
+    const finish = ok => {
+      done = true; total++; if (ok) right++; markResult(it.id, ok);
+      inp.className = ok ? "ok" : "no"; inp.readOnly = true;
+      $("#wb", p).textContent = "Next →"; $("#wh", p).hidden = $("#ws", p).hidden = true;
+      $("#wfb", p).innerHTML = `<div class="fb"><b class="${ok ? "g" : "r"}">${ok ? "Correct!" : "Answer:"}</b> ${esc(it.a)}</div>`;
+    };
+    $("#wf", p).onsubmit = e => {
+      e.preventDefault();
+      if (done) { n++; draw(); return; }
+      if (accepts(it, inp.value)) finish(true);
+      else if (++tries < 2 && inp.value.trim()) { $("#wfb", p).innerHTML = `<div class="fb"><b class="r">Not quite</b> — try once more, or use a hint.</div>`; inp.select(); }
+      else finish(false);
+    };
+    $("#wh", p).onclick = () => { const a = it.a; $("#wfb", p).innerHTML = `<div class="fb">Hint: starts with <b>${esc(a.slice(0, 2))}</b>, ${a.replace(/\s*\(.*?\)/, "").length} characters</div>`; inp.focus(); };
+    $("#ws", p).onclick = () => finish(false);
+  }
+  start();
+};
+
+// ---------- WHICH GROUP? ----------
+views.sort = app => {
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Which group?</h2><p class="lead">Facts from the compare charts and Venn diagrams. Choose the chart to drill, then decide where each fact belongs.</p>
+    <div class="row" style="margin-top:12px"><label class="small" for="ch">Chart:</label><select class="btn ghost" id="ch"><option value="">All charts (mixed)</option>${CHARTS.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select></div></section>
+    <section class="panel" id="sp"></section>`;
+  const p = $("#sp", app); let ctl = null;
+  const sel = $("#ch", app);
+  sel.value = store.get("chart", "");
+  sel.onchange = () => { store.set("chart", sel.value); start(); };
+  function start() {
+    const id = sel.value;
+    let pool = ITEMS.filter(i => i.kind === "fact" && (id ? i.chart.id === id : true) && (!filt.missedOnly || missed[i.id]));
+    if (!pool.length) { p.innerHTML = `<div class="empty">No missed facts in this chart. Pick another!</div>`; ctl = null; return; }
+    ctl = runMCQ(p, pick(pool, Math.min(id ? pool.length : 15, pool.length)), { restart: start });
+  }
+  onKey(e => { if (ctl && !e.target.matches("select,input")) ctl.key(e); });
+  start();
+};
+
+// ---------- PYRAMIDS ----------
+views.pyramid = app => {
+  let idx = store.get("pyr", 0);
+  app.innerHTML = `<section class="panel"><h2 style="font-size:26px">Social pyramids</h2><p class="lead">Rebuild each society's hierarchy. Tap the groups from the TOP of the pyramid down.</p>
+    <div class="row" style="margin-top:12px">${PYRAMIDS.map((pp, k) => `<button class="chip" data-k="${k}" aria-pressed="${k === idx}">${esc(pp.name)}</button>`).join("")}</div></section>
+    <section class="panel" id="pp"></section>`;
+  const p = $("#pp", app);
+  app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { idx = +b.dataset.k; store.set("pyr", idx); app.querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); });
+  function start() {
+    const P = PYRAMIDS[idx];
+    const items = shuffle(P.levels.map((l, k) => ({ l, k })));
+    let order = [];
+    const draw = res => {
+      const n = P.levels.length;
+      p.innerHTML = `<h3 style="font-size:22px;margin-bottom:10px">${esc(P.name)}</h3>
+        <ol class="pyr" style="margin-bottom:16px">${P.levels.map((_, pos) => { const k = order[pos]; const w = 36 + pos * 64 / Math.max(1, n - 1); const it = k !== undefined ? items[k] : null; const st = res ? (res[pos] ? "background:var(--okbg)" : "background:var(--badbg)") : (it ? "" : "background:var(--soft);color:var(--mut)"); return `<li style="width:${w}%;${st}">${it ? esc(it.l) : "level " + (pos + 1)}</li>`; }).join("")}</ol>
+        ${res ? "" : `<div class="olist">${items.map((it, k) => order.includes(k) ? "" : `<button class="oi" data-k="${k}"><span class="n"></span><span>${esc(it.l)}</span></button>`).join("")}</div>`}
+        <div class="row">${res ? `<button class="btn pri" id="pa">Try again</button><button class="btn" id="pn">Next pyramid →</button>` : `<button class="btn ghost" id="pu" ${order.length ? "" : "disabled"}>Undo</button>`}</div><div id="pfb"></div>`;
+      if (res) {
+        const all = res.every(Boolean);
+        $("#pfb", p).innerHTML = `<div class="fb"><b class="${all ? "g" : "r"}">${all ? "Perfect!" : "Some levels are off."}</b> Correct, top to bottom: ${P.levels.map(esc).join(" → ")}</div>`;
+        $("#pa", p).onclick = start;
+        $("#pn", p).onclick = () => { const b = app.querySelector(`[data-k="${(idx + 1) % PYRAMIDS.length}"].chip`); b.click(); };
+        return;
+      }
+      p.querySelectorAll(".oi").forEach(b => b.onclick = () => {
+        order.push(+b.dataset.k);
+        if (order.length === n) draw(order.map((k, pos) => items[k].l === P.levels[pos])); else draw();
+      });
+      const u = $("#pu", p); if (u) u.onclick = () => { order.pop(); draw(); };
+    };
+    draw();
+  }
+  start();
+};
+
+route();
+</script>
+</body>
+</html>
